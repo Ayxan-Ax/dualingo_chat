@@ -2,6 +2,8 @@ import { z } from "zod";
 
 const BANNED_WORDS = ["bigger hammers" , "i love you " , "I HATE SEA LIONS" , "seals are not thet cute"]
 
+export const BANNED_MESSAGE = "Mesajda uyğunsuz söz var";
+
 export const messageSchema = z.object({
   text: z
     .string()
