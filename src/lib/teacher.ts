@@ -1,0 +1,1 @@
+export const isTeacher = (req: Request) =>  !!process.env.TEACHER_KEY && req.headers.get("x-teacher-key") === process.env.TEACHER_KEY;
