@@ -9,7 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.132",
     "@hookform/resolvers": "^7.0.9",
+    "ai": "^7.1.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
