@@ -1,4 +1,7 @@
-export const TASKS = ["grammar", "translate", "lesson", "practice"] as const;
+export const TASKS = [
+  "grammar", "translate", "lesson", "practice",
+  "assess", "explain", "pronounce", "ask",
+] as const;
 export const LEVELS = ["beginner", "intermediate", "advanced"] as const;
 
 export type Task = (typeof TASKS)[number];
@@ -21,5 +24,13 @@ export function buildPrompt(task: Task, text: string, language: Lang, level: Lev
       return `Create a ${level} ${lang} mini-lesson about "${text}": 5 vocabulary words with English translations and 2 example sentences.`;
     case "practice":
       return `Write a short ${level} ${lang} conversation about "${text}": 4 lines, each with an English translation.`;
+    case "assess":
+      return `A student wrote this ${lang} text. Say whether it is beginner, intermediate or advanced, give 2 reasons, and suggest one next step.\nText: ${text}`;
+    case "explain":
+      return `Explain the grammar and vocabulary of this ${lang} text for a ${level} student. Keep it short.\nText: ${text}`;
+    case "pronounce":
+      return `Give a simple pronunciation guide for this ${lang} text using easy Latin letters. Mention 1-2 tricky sounds. Level: ${level}.\nText: ${text}`;
+    case "ask":
+      return `Answer this question about learning ${lang} for a ${level} student, briefly.\nQuestion: ${text}`;
   }
 }

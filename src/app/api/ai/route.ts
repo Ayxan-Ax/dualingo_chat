@@ -1,22 +1,14 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
 import { askLLM } from "@/lib/llm";
-import { buildPrompt, SYSTEM_PROMPT, TASKS, LEVELS } from "@/lib/Prompts";
-import { messageSchema } from "@/schemas/message";
+import { buildPrompt, SYSTEM_PROMPT } from "@/lib/prompts";
+import { aiRequestSchema } from "@/lib/ai-request";
 import { containsBlocked } from "@/lib/blocked-words";
-
-const bodySchema = z.object({
-  task: z.enum(TASKS),
-  text: z.string().trim().min(1).max(300),
-  language: messageSchema.shape.language,
-  level: z.enum(LEVELS),
-});
 
 const fail = (error: string, status: number) =>
   NextResponse.json({ ok: false, error }, { status });
 
 export async function POST(request: Request) {
-  const parsed = bodySchema.safeParse(await request.json());
+  const parsed = aiRequestSchema.safeParse(await request.json());
   if (!parsed.success) return fail("Yanlış sorğu", 400);
 
   const { task, text, language, level } = parsed.data;
